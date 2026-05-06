@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 class Home extends StatefulWidget {
-  @override _HomeState createState() => _HomeState();
+  const Home({super.key});
+
+  @override
+  State<Home> createState() => _HomeState();
 }
 
 class TodoMenuItem {
@@ -12,14 +15,8 @@ class TodoMenuItem {
 }
 
 List<TodoMenuItem> foodMenuList = [
-  TodoMenuItem(
-    title: 'Fast Food',
-    icon: Icon(Icons.fastfood),
-  ),
-  TodoMenuItem(
-    title: 'Flight',
-    icon: Icon(Icons.flight),
-  ),
+  TodoMenuItem(title: 'Fast Food', icon: Icon(Icons.fastfood)),
+  TodoMenuItem(title: 'Flight', icon: Icon(Icons.flight)),
 ];
 
 class _HomeState extends State<Home> {
@@ -27,36 +24,21 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: Icon(Icons.menu),
-          onPressed: () {},
-        ),
+        leading: IconButton(icon: Icon(Icons.menu), onPressed: () {}),
         title: Text('Home'),
         actions: <Widget>[
-          IconButton(
-            icon: Icon(Icons.search),
-            onPressed: () {},
-          ),
-          IconButton(
-            icon: Icon(Icons.more_vert),
-            onPressed: () {},
-          ),
+          IconButton(icon: Icon(Icons.search), onPressed: () {}),
+          IconButton(icon: Icon(Icons.more_vert), onPressed: () {}),
         ],
         flexibleSpace: SafeArea(
-          child: Icon(
-            Icons.photo_camera,
-            size: 75,
-            color: Colors.white70,
-          ),
+          child: Icon(Icons.photo_camera, size: 75, color: Colors.white70),
         ),
         bottom: PreferredSize(
           preferredSize: Size.fromHeight(75.0),
           child: Container(
             height: 75,
             color: Colors.lightGreen.shade100,
-            child: Center(
-              child: Text('Bottom'),
-            ),
+            child: Center(child: Text('Bottom')),
           ),
         ),
       ),
@@ -67,16 +49,13 @@ class _HomeState extends State<Home> {
           child: SingleChildScrollView(
             child: Column(
               children: <Widget>[
-
                 Container(
                   height: 100,
                   width: 100,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
                     color: Colors.orange,
-                    boxShadow: [
-                      BoxShadow(color: Colors.grey, blurRadius: 10)
-                    ],
+                    boxShadow: [BoxShadow(color: Colors.grey, blurRadius: 10)],
                   ),
                   child: Center(
                     child: RichText(
@@ -94,7 +73,7 @@ class _HomeState extends State<Home> {
                               color: Colors.deepOrange,
                               fontWeight: FontWeight.bold,
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -110,11 +89,7 @@ class _HomeState extends State<Home> {
                     Text('Col 2'),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        Text('Row 1'),
-                        Text('Row 2'),
-                        Text('Row 3'),
-                      ],
+                      children: [Text('Row 1'), Text('Row 2'), Text('Row 3')],
                     ),
                   ],
                 ),
@@ -126,15 +101,16 @@ class _HomeState extends State<Home> {
                   children: [
                     TextButton(
                       onPressed: () {},
-                      child: Text('Flag'),
+                      style: TextButton.styleFrom(),
+                      child: const Text('Flag'),
                     ),
                     TextButton(
                       onPressed: () {},
-                      child: Icon(Icons.flag),
                       style: TextButton.styleFrom(
                         backgroundColor: Colors.lightGreen,
                         foregroundColor: Colors.white,
                       ),
+                      child: const Icon(Icons.flag),
                     ),
                   ],
                 ),
@@ -142,16 +118,13 @@ class _HomeState extends State<Home> {
                 // RaisedButton versi terbaru Flutter jadi ElevatedButton
                 Row(
                   children: [
+                    ElevatedButton(onPressed: () {}, child: const Text('Save')),
                     ElevatedButton(
                       onPressed: () {},
-                      child: Text('Save'),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {},
-                      child: Icon(Icons.save),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.lightGreen,
                       ),
+                      child: const Icon(Icons.save),
                     ),
                   ],
                 ),
@@ -159,10 +132,7 @@ class _HomeState extends State<Home> {
                 // IconButton
                 Row(
                   children: [
-                    IconButton(
-                      onPressed: () {},
-                      icon: Icon(Icons.flight),
-                    ),
+                    IconButton(onPressed: () {}, icon: Icon(Icons.flight)),
                     IconButton(
                       onPressed: () {},
                       icon: Icon(Icons.flight),
@@ -177,9 +147,9 @@ class _HomeState extends State<Home> {
 
                 // PopupMenuButton
                 PopupMenuButton<TodoMenuItem>(
-                  icon: Icon(Icons.view_list),
+                  icon: const Icon(Icons.view_list),
                   onSelected: (val) {
-                    print(val.title);
+                    debugPrint(val.title);
                   },
                   itemBuilder: (context) {
                     return foodMenuList.map((item) {
@@ -188,9 +158,7 @@ class _HomeState extends State<Home> {
                         child: Row(
                           children: [
                             Icon(item.icon.icon),
-                            Padding(
-                              padding: EdgeInsets.all(8),
-                            ),
+                            Padding(padding: EdgeInsets.all(8)),
                             Text(item.title),
                           ],
                         ),
@@ -204,25 +172,22 @@ class _HomeState extends State<Home> {
                 // Button Bar
                 Container(
                   color: Colors.white70,
-                  child: ButtonBar(
+                  child: OverflowBar(
                     alignment: MainAxisAlignment.spaceEvenly,
+                    spacing: 0,
                     children: [
+                      IconButton(icon: const Icon(Icons.map), onPressed: () {}),
                       IconButton(
-                        icon: Icon(Icons.map),
+                        icon: const Icon(Icons.airport_shuttle),
                         onPressed: () {},
                       ),
                       IconButton(
-                        icon: Icon(Icons.airport_shuttle),
-                        onPressed: () {},
-                      ),
-                      IconButton(
-                        icon: Icon(Icons.brush),
+                        icon: const Icon(Icons.brush),
                         onPressed: () {},
                       ),
                     ],
                   ),
                 ),
-
               ],
             ),
           ),

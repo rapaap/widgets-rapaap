@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 class Home extends StatefulWidget {
+  const Home({super.key});
+
   @override
-  _HomeState createState() => _HomeState();
+  State<Home> createState() => _HomeState();
 }
 
 class Order {
@@ -17,7 +19,7 @@ class _HomeState extends State<Home> {
   void _submitOrder() {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
-      print('Order: ${order.item}, Qty: ${order.quantity}');
+      debugPrint('Order: ${order.item}, Qty: ${order.quantity}');
     }
   }
 
@@ -36,8 +38,9 @@ class _HomeState extends State<Home> {
                   hintText: 'Espresso',
                   labelText: 'Item',
                 ),
-                validator: (v) =>
-                    v == null || v.isEmpty ? 'At least one item Required' : null,
+                validator: (v) => v == null || v.isEmpty
+                    ? 'At least one item Required'
+                    : null,
                 onSaved: (v) => order.item = v,
               ),
               TextFormField(
@@ -47,20 +50,17 @@ class _HomeState extends State<Home> {
                 ),
                 validator: (v) {
                   int? q = int.tryParse(v ?? '');
-                  return (q == null || q <= 0)
-                      ? 'Quantity must be > 0'
-                      : null;
+                  return (q == null || q <= 0) ? 'Quantity must be > 0' : null;
                 },
-                onSaved: (v) =>
-                    order.quantity = int.tryParse(v ?? ''),
+                onSaved: (v) => order.quantity = int.tryParse(v ?? ''),
               ),
-              Divider(height: 32.0),
+              const Divider(height: 32.0),
               ElevatedButton(
-                child: Text('Save'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.lightGreen,
                 ),
                 onPressed: _submitOrder,
+                child: const Text('Save'),
               ),
             ],
           ),
